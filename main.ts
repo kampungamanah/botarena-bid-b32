@@ -51,6 +51,18 @@ export function chooseBid(
   seat: number,
   p: Params = PARAMS,
 ): number | null {
+  // Edge-input guard: malformed / out-of-range moments must pass, never
+  // divide by size 0 or emit a NaN / fractional bid. Valid moments
+  // (order 1..30, size 1..5, ceiling 8..28, capacity 0..24, seat 1|2)
+  // are unaffected.
+  if (
+    ![order, size, ceiling, capacity, seat].every(Number.isInteger) ||
+    size <= 0 ||
+    capacity <= 0 ||
+    ceiling <= 3 * size
+  ) {
+    return null;
+  }
   const cost = 3 * size;
   const floor = cost + 1; // lowest valid bid: strictly above cost
   // No valid bid exists: must pass.

@@ -4,7 +4,7 @@
 
 # Deterministic BotArena bidding strategy
 
-Bounty: https://make.fun/c/u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3
+Bounty: https://make.fun/bounty/u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3
 
 ## How it chooses a bid (short note)
 
